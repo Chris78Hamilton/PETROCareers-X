@@ -1,0 +1,80 @@
+==============================================
+  PETROCAREERS — SETUP GUIDE
+==============================================
+
+WHAT YOU NEED:
+--------------
+1. Node.js installed (free from https://nodejs.org)
+   → Download the "LTS" version and install it
+   → To check it's installed, open Command Prompt and type: node --version
+
+2. Your Anthropic API key
+   → Get one free at https://console.anthropic.com
+   → Click "API Keys" → "Create Key" → copy it
+
+
+SETUP (one time only):
+----------------------
+1. Unzip this folder somewhere easy (e.g. Desktop)
+
+2. Open the file: server.js
+   → Find this line:
+        const API_KEY = process.env.ANTHROPIC_API_KEY || "YOUR_API_KEY_HERE";
+   → Replace YOUR_API_KEY_HERE with your actual key, e.g.:
+        const API_KEY = process.env.ANTHROPIC_API_KEY || "sk-ant-api03-xxxx...";
+   → Save the file
+
+
+RUNNING THE APP:
+----------------
+1. Open Command Prompt (press Windows key, type "cmd", press Enter)
+
+2. Navigate to the petrocareers folder:
+      cd Desktop\petrocareers
+   (adjust the path to wherever you unzipped it)
+
+3. Start the server:
+      node server.js
+
+4. You'll see:
+      ╔══════════════════════════════════════════╗
+      ║        PetroCareers is RUNNING!          ║
+      ║  Open Edge and go to:                    ║
+      ║  👉  http://localhost:3000               ║
+      ╚══════════════════════════════════════════╝
+
+5. Open Microsoft Edge and go to:
+      http://localhost:3000
+
+That's it! The app will load and you can search for jobs.
+
+
+STOPPING THE APP:
+-----------------
+Press Ctrl + C in the Command Prompt window.
+
+
+STARTING AGAIN NEXT TIME:
+--------------------------
+Just repeat steps 1–5 under "Running the App".
+You don't need to do the setup steps again.
+
+
+FILES INCLUDED:
+---------------
+petrocareers/
+├── server.js          ← the local web server (edit this to add your API key)
+├── SETUP.txt          ← this file
+└── public/
+    └── index.html     ← the app itself
+
+
+TROUBLESHOOTING:
+----------------
+• "node is not recognized" → Node.js not installed. Go to nodejs.org and install it.
+• "Cannot GET /" → Make sure you're in the petrocareers folder when running node server.js
+• "EADDRINUSE" → Port 3000 is busy. Change PORT = 3000 to PORT = 3001 in server.js, then go to http://localhost:3001
+• Jobs not loading → Check your API key is correct in server.js
+• Usage limit error → You've hit your Claude.ai/API quota. Wait for reset time shown in the app.
+
+==============================================
